@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "v5WKATD1YzI=",
+  "success": true,
+  "projectFilePath": "D:\\Source\\TrainingProjects\\RSSFeedReader\\backend\\RSSFeedReader.Api\\RSSFeedReader.Api.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\igmo\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.8\\microsoft.aspnetcore.openapi.10.0.8.nupkg.sha512",
+    "C:\\Users\\igmo\\.nuget\\packages\\microsoft.openapi\\2.0.0\\microsoft.openapi.2.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}

@@ -8,10 +8,10 @@
 
 **Purpose**: Create the ASP.NET Core backend and Blazor WebAssembly frontend structure for the MVP.
 
-- [ ] T001 Create the backend project scaffold in `backend/RSSFeedReader.Api/`
-- [ ] T002 Create the frontend project scaffold in `frontend/RSSFeedReader.UI/`
-- [ ] T003 [P] Add solution/project configuration and restore NuGet packages in `backend/RSSFeedReader.Api/` and `frontend/RSSFeedReader.UI/`
-- [ ] T004 [P] Add the task plan file `specs/001-mvp-rss-reader/tasks.md` and verify `specs/001-mvp-rss-reader/` design docs exist
+- [X] T001 Create the backend project scaffold in `backend/RSSFeedReader.Api/`
+- [X] T002 Create the frontend project scaffold in `frontend/RSSFeedReader.UI/`
+- [X] T003 [P] Add solution/project configuration and restore NuGet packages in `backend/RSSFeedReader.Api/` and `frontend/RSSFeedReader.UI/`
+- [X] T004 [P] Add the task plan file `specs/001-mvp-rss-reader/tasks.md` and verify `specs/001-mvp-rss-reader/` design docs exist
 
 ---
 
@@ -19,11 +19,11 @@
 
 **Purpose**: Implement shared backend storage and frontend API wiring required by both user stories.
 
-- [ ] T005 Create the `Subscription` model in `backend/RSSFeedReader.Api/Models/Subscription.cs`
-- [ ] T006 Implement an in-memory `SubscriptionStore` service in `backend/RSSFeedReader.Api/Services/SubscriptionStore.cs`
-- [ ] T007 Configure backend API routing and dependency injection in `backend/RSSFeedReader.Api/Program.cs`
-- [ ] T008 Configure the frontend HTTP client base address in `frontend/RSSFeedReader.UI/Program.cs`
-- [ ] T009 [P] Create `frontend/RSSFeedReader.UI/Services/SubscriptionService.cs` to call backend subscription endpoints
+- [X] T005 Create the `Subscription` model in `backend/RSSFeedReader.Api/Models/Subscription.cs`
+- [X] T006 Implement an in-memory `SubscriptionStore` service in `backend/RSSFeedReader.Api/Services/SubscriptionStore.cs`
+- [X] T007 Configure backend API routing and dependency injection in `backend/RSSFeedReader.Api/Program.cs`
+- [X] T008 Configure the frontend HTTP client base address in `frontend/RSSFeedReader.UI/Program.cs`
+- [X] T009 [P] Create `frontend/RSSFeedReader.UI/Services/SubscriptionService.cs` to call backend subscription endpoints
 
 **Checkpoint**: Foundation ready - user story implementation can now begin.
 
@@ -35,11 +35,11 @@
 
 **Independent Test**: Add a URL through the UI and confirm it appears in the list immediately.
 
-- [ ] T010 [US1] Implement the POST `/api/subscriptions` endpoint in `backend/RSSFeedReader.Api/Controllers/SubscriptionsController.cs`
-- [ ] T011 [US1] Add backend request validation for blank or whitespace `url` values in `backend/RSSFeedReader.Api/Controllers/SubscriptionsController.cs`
-- [ ] T012 [US1] Create the subscription input form in `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor`
-- [ ] T013 [US1] Implement the add-subscription handler and POST call in `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor`
-- [ ] T014 [US1] Add frontend blank-input prevention and user feedback in `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor`
+- [X] T010 [US1] Implement the POST `/api/subscriptions` endpoint in `backend/RSSFeedReader.Api/Controllers/SubscriptionsController.cs`
+- [X] T011 [US1] Add backend request validation for blank or whitespace `url` values in `backend/RSSFeedReader.Api/Controllers/SubscriptionsController.cs`
+- [X] T012 [US1] Create the subscription input form in `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor`
+- [X] T013 [US1] Implement the add-subscription handler and POST call in `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor`
+- [X] T014 [US1] Add frontend blank-input prevention and user feedback in `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor`
 
 **Checkpoint**: User Story 1 should be fully functional and testable independently.
 
@@ -51,11 +51,11 @@
 
 **Independent Test**: Verify the current list is shown and the empty-state is displayed when the list is empty.
 
-- [ ] T015 [US2] Implement the GET `/api/subscriptions` endpoint in `backend/RSSFeedReader.Api/Controllers/SubscriptionsController.cs`
-- [ ] T016 [US2] Implement subscription list retrieval in `frontend/RSSFeedReader.UI/Services/SubscriptionService.cs`
-- [ ] T017 [US2] Render the current subscription list in `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor`
-- [ ] T018 [US2] Implement an empty-state message when no subscriptions exist in `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor`
-- [ ] T019 [US2] Verify current-session list refresh behavior in `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor`
+- [X] T015 [US2] Implement the GET `/api/subscriptions` endpoint in `backend/RSSFeedReader.Api/Controllers/SubscriptionsController.cs`
+- [X] T016 [US2] Implement subscription list retrieval in `frontend/RSSFeedReader.UI/Services/SubscriptionService.cs`
+- [X] T017 [US2] Render the current subscription list in `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor`
+- [X] T018 [US2] Implement an empty-state message when no subscriptions exist in `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor`
+- [X] T019 [US2] Verify current-session list refresh behavior in `frontend/RSSFeedReader.UI/Pages/Subscriptions.razor`
 
 **Checkpoint**: User Story 2 should be independently functional after the foundational phase.
 
@@ -65,9 +65,9 @@
 
 **Purpose**: Finalize local development setup and ensure the feature implementation is documented for handoff.
 
-- [ ] T020 [P] Update `specs/001-mvp-rss-reader/quickstart.md` with backend/frontend run commands and validation steps
-- [ ] T021 [P] Review and clean up `backend/RSSFeedReader.Api/Program.cs` and `frontend/RSSFeedReader.UI/Program.cs` startup configuration for local development
-- [ ] T022 [P] Confirm `backend/RSSFeedReader.Api` and `frontend/RSSFeedReader.UI` launch settings are aligned with `frontend/RSSFeedReader.UI/wwwroot/appsettings.json`
+- [X] T020 [P] Update `specs/001-mvp-rss-reader/quickstart.md` with backend/frontend run commands and validation steps
+- [X] T021 [P] Review and clean up `backend/RSSFeedReader.Api/Program.cs` and `frontend/RSSFeedReader.UI/Program.cs` startup configuration for local development
+- [X] T022 [P] Confirm `backend/RSSFeedReader.Api` and `frontend/RSSFeedReader.UI` launch settings are aligned with `frontend/RSSFeedReader.UI/wwwroot/appsettings.json`
 
 ---
 

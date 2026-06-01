@@ -1,0 +1,105 @@
+@page "/"
+@inject RSSFeedReader.UI.Services.SubscriptionService SubscriptionService
+
+<h1>Subscriptions</h1>
+<p>Add an RSS or Atom feed URL to your current session.</p>
+
+<div class="mb-3">
+    <label class="form-label" for="feedUrl">Feed URL</label>
+    <input id="feedUrl" class="form-control" @bind="newUrl" placeholder="Enter feed URL" />
+</div>
+
+<button class="btn btn-primary" @onclick="AddSubscriptionAsync" disabled="@isSubmitting">Add subscription</button>
+
+@if (!string.IsNullOrEmpty(errorMessage))
+{
+    <div class="text-danger mt-3">@errorMessage</div>
+}
+
+@if (isLoading)
+{
+    <div class="mt-3">Loading subscriptions...</div>
+}
+else if (subscriptions.Count == 0)
+{
+    <div class="mt-3 alert alert-secondary">No subscriptions yet. Add one to get started.</div>
+}
+else
+{
+    <div class="mt-3">
+        <h2>Current subscriptions</h2>
+        <ul class="list-group">
+            @foreach (var subscription in subscriptions)
+            {
+                <li class="list-group-item">
+                    <div>@subscription.Url</div>
+                    <div class="text-muted small">Added at @subscription.AddedAt.ToLocalTime().ToString("u")</div>
+                </li>
+            }
+        </ul>
+    </div>
+}
+
+@code {
+    private string newUrl = string.Empty;
+    private string? errorMessage;
+    private bool isLoading;
+    private bool isSubmitting;
+    private List<RSSFeedReader.UI.Services.SubscriptionDto> subscriptions = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadSubscriptionsAsync();
+    }
+
+    private async Task LoadSubscriptionsAsync()
+    {
+        isLoading = true;
+        errorMessage = null;
+
+        try
+        {
+            subscriptions = await SubscriptionService.GetSubscriptionsAsync();
+        }
+        catch (Exception)
+        {
+            errorMessage = "Unable to load subscriptions. Please try again.";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private async Task AddSubscriptionAsync()
+    {
+        errorMessage = null;
+
+        if (string.IsNullOrWhiteSpace(newUrl))
+        {
+            errorMessage = "Please enter a feed URL.";
+            return;
+        }
+
+        isSubmitting = true;
+
+        try
+        {
+            await SubscriptionService.AddSubscriptionAsync(newUrl);
+            newUrl = string.Empty;
+            await LoadSubscriptionsAsync();
+        }
+        catch (HttpRequestException)
+        {
+            errorMessage = "Failed to add subscription. Please check the backend and try again.";
+        }
+        catch (Exception)
+        {
+            errorMessage = "An unexpected error occurred. Please try again.";
+        }
+        finally
+        {
+            isSubmitting = false;
+        }
+    }
+}
