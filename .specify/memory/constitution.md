@@ -1,50 +1,47 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+Version change: none -> 0.1.0
+Modified principles: added Security-first design; added Maintainable architecture; added Testable delivery; added MVP scope discipline; added Quality and observability
+Added sections: Technology Constraints; Development Workflow
+Removed sections: none
+Templates requiring updates: ✅ .specify/templates/plan-template.md (alignment confirmed)
+Templates requiring updates: ✅ .specify/templates/spec-template.md (alignment confirmed)
+Templates requiring updates: ✅ .specify/templates/tasks-template.md (alignment confirmed)
+Follow-up TODOs: none
+-->
+
+# RSS Feed Reader Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Security-First Design
+All code MUST avoid unsafe defaults and protect user data even in a prototype. Validate or sanitize user input at the API and UI boundary, avoid unnecessary third-party packages, and keep dependencies minimal so the app remains safe and easy to audit.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Maintainable Architecture
+The system MUST be organized into discrete layers and small modules with clear responsibilities. Prefer simple APIs, explicit configuration, and low coupling so maintenance is possible without rebuilding the app.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Testable Delivery
+Every feature change MUST be backed by repeatable validation. Implement unit and integration checks for API behavior, UI state, and data flow before merging, and require the build to pass on both backend and frontend code paths.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. MVP Scope Discipline
+Work MUST stay strictly within the MVP goal: subscription management only for the initial delivery. Do not add feed fetching, persistence, or UI polish until the core add/list subscription flow works reliably.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Quality and Observability
+Code MUST be clear, reviewed, and observable. Use formatting and linting consistently, document assumptions in the repository, and include runtime logging or diagnostics that help identify failures during local development.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Technology Constraints
+The project MUST use the chosen ASP.NET Core Web API + Blazor WebAssembly stack and must keep the MVP implementation minimal. For MVP, storage is in memory, no network feed fetching is required, and cross-platform compatibility for Windows/macOS/Linux is a priority.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Workflow
+All work MUST follow a branch-based review process with a PR that includes the feature plan, test scope, and a constitution compliance summary. Changes MUST be validated by building both backend and frontend, and any non-trivial design decision MUST be documented in the stakeholder or feature files.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+This constitution is the primary guide for development decisions in this repository. Amendments require a documented rationale, an updated constitution file, and a review step before the change is accepted.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- Use semantic versioning for constitution updates.
+- Major version bumps are required for backward-incompatible governance or principle changes.
+- Minor version bumps are required for added principles, new sections, or material guidance expansions.
+- Patch version bumps are required for wording clarifications, typo fixes, or editorial refinements.
+- Every pull request SHOULD include a statement describing how the change complies with this constitution.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 0.1.0 | **Ratified**: 2026-06-01 | **Last Amended**: 2026-06-01
